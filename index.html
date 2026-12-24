@@ -28,17 +28,44 @@ nav a:first-child{font-size:1.2rem;font-weight:600}
 section{border-top:1px solid var(--linha);margin-top:1.5rem;padding:.5rem 0}
 h1{margin-bottom:0}
 .cargo{margin:.25rem 0 1.25rem;color:var(--mudo);font-size:1.15rem}
+header{border-top:0;text-align:center;background:linear-gradient(135deg,#0f2744,#1d4671 60%,#2a6398);color:#fff;border-bottom:0}
+header .cargo{color:#d5e3f3}
+h1{padding-top:1rem}
+.zap{display:inline-block;background:#146c43;color:#fff;text-decoration:none;font-weight:600;padding:.7rem 1.4rem;border-radius:2rem;margin-bottom:1.75rem;transition:transform .2s,box-shadow .2s}
+.zap:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0006}
+nav{justify-content:safe center;gap:.5rem;padding-bottom:1rem}
+nav a,nav a:first-child{color:#fff;font-size:1.05rem;border:1px solid #ffffff55;border-radius:2rem;padding:.5rem 1.25rem;transition:background .2s}
+nav a:hover{background:#ffffff22}
+nav a[aria-current]{background:#fff;color:#0f2744;border-color:#fff}
+header a:focus-visible{outline-color:#fff;outline-offset:2px}
+main{max-width:52rem}
+#t{text-align:center}
+#t::after{content:"";display:block;width:3rem;height:3px;background:var(--cor);margin:.6rem auto 1.5rem}
+#resumo{margin:0 auto}
+#resumo:not(:empty){border:1px solid var(--linha);border-radius:12px;padding:1.75rem;box-shadow:0 10px 30px #0000000f}
+article{border:1px solid var(--linha);border-radius:12px;padding:1rem;transition:transform .2s,box-shadow .2s}
+article:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0002}
+main.entra{animation:entra .45s ease}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#tp{text-align:center;margin-top:3rem}
+#tp+.grade{grid-template-columns:1fr;margin-top:1rem}
+.tags,.links{display:flex;flex-wrap:wrap;gap:.5rem}
+.tags span{border:1px solid var(--linha);border-radius:1rem;padding:.1rem .75rem;font-size:.9rem}
+.links a{border:1px solid var(--cor);border-radius:2rem;padding:.4rem 1.1rem;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
 <header><div class="w">
 <h1>GUSTAVO DOS SANTOS SILVA</h1>
-<p class="cargo">Analista Técnico de Redes e Telecomunicações</p>
+<p class="cargo">Analista Técnico de Redes</p>
+<a class="zap" href="https://wa.me/5531986020977" target="_blank" rel="noopener">Falar no WhatsApp</a>
 <nav id="nav" aria-label="Seções"></nav>
 </div></header>
-<main class="w">
+<main class="w entra">
 <h2 id="t"></h2>
 <p id="resumo"></p>
+<h2 id="tp" hidden>Projetos</h2>
 <div id="itens" class="grade"></div>
 <div id="secoes"></div>
 </main>
@@ -48,11 +75,23 @@ h1{margin-bottom:0}
    {titulo:"Nome do projeto", descricao:"O que foi feito", foto:"fotos/projeto.jpg", link:"https://github.com/..."} */
 const vazio = nome => ({nome, resumo:"", itens:[]});
 const abas = {
-  profissional: {...vazio("Profissional"), resumo:`Analista Técnico de Redes e Telecomunicações com sólida trajetória em infraestrutura de TI, suporte técnico e manutenção de hardware. Atualmente, atuo em uma empresa de telecomunicações com foco na gestão, análise e manutenção de redes, servidores e chamadas VoIP, garantindo a estabilidade e a qualidade das rotas de comunicação.
+  profissional: {...vazio("Profissional"), resumo:`Analista Técnico de Redes com sólida trajetória em infraestrutura de TI, suporte técnico e manutenção de hardware. Atualmente, atuo em uma empresa de telecomunicações com foco na gestão, análise e manutenção de redes, servidores e chamadas VoIP, garantindo a estabilidade e a qualidade das rotas de comunicação.
 
 Minha base técnica foi construída ao longo de 4 anos atuando como Técnico de Informática na manutenção e reparo de computadores, seguida pela experiência em Suporte Técnico (2025–2026), onde desenvolvi forte capacidade de diagnóstico, atendimento ao usuário e resolução ágil de incidentes.
 
-Além da atuação corporativa, desenvolvo projetos pessoais voltados para a automatização de serviços e rotinas operacionais — utilizando Python para otimizar processos repetitivos, tratamento de dados e fluxos de trabalho na área de redes e telecom. Busco constantemente unir a visão prática de infraestrutura com a automação para entregar soluções mais eficientes e escaláveis.`},
+Além da atuação corporativa, desenvolvo projetos pessoais voltados para a automatização de serviços e rotinas operacionais — utilizando Python para otimizar processos repetitivos, tratamento de dados e fluxos de trabalho na área de redes e telecom. Busco constantemente unir a visão prática de infraestrutura com a automação para entregar soluções mais eficientes e escaláveis.`, itens:[{
+  titulo:"AdeS Imóveis",
+  descricao:"Site para uma imobiliária de Belo Horizonte/MG: vitrine de imóveis à venda e para locação, com atendimento pelo WhatsApp. Os dados são importados automaticamente do sistema SIPI todos os dias, sem banco de dados.",
+  destaques:[
+    "Automação diária com GitHub Actions: um importador em PHP lê o sistema, gera um JSON e publica o site",
+    "Cópia resumida dos imóveis à venda caso o JSON não carregue",
+    "Busca avançada por tipo, cidade, bairro, quartos, banheiros, vagas, valor, área e código",
+    "Página de cada imóvel com carrossel de fotos, mapa e agendamento pelo WhatsApp",
+    "Favoritos salvos no navegador e layout para computador e celular"
+  ],
+  tags:["PHP","JavaScript","HTML","JSON","GitHub Actions","Google Maps"],
+  links:[["Ver site","https://ades.gustavodssilva.com.br"],["Código no GitHub","https://github.com/Gustavodssilva1906/adesimoveis"]]
+}]},
   "alem-do-trabalho": {...vazio("Além do trabalho"), secoes:[
     vazio("Família"), vazio("Amigos"), vazio("Cruzeiro"), vazio("FM"), vazio("Amor")
   ]}
@@ -68,6 +107,21 @@ function cartao(i){
   if (i.foto) card.append(el("img", {src:i.foto, alt:i.titulo, loading:"lazy"}));
   card.append(el("h3", {textContent:i.titulo}), el("p", {textContent:i.descricao || ""}));
   if (i.link) card.append(el("a", {href:i.link, textContent:"Ver mais"}));
+  if (i.destaques) {
+    const ul = el("ul", {});
+    ul.append(...i.destaques.map(t => el("li", {textContent:t})));
+    card.append(ul);
+  }
+  if (i.tags) {
+    const p = el("p", {className:"tags"});
+    p.append(...i.tags.map(t => el("span", {textContent:t})));
+    card.append(p);
+  }
+  if (i.links) {
+    const p = el("p", {className:"links"});
+    p.append(...i.links.map(([t,u]) => el("a", {href:u, textContent:t, target:"_blank", rel:"noopener"})));
+    card.append(p);
+  }
   return card;
 }
 
@@ -77,6 +131,7 @@ function mostrar(){
   const {nome, resumo, itens, secoes = []} = abas[k];
   $("t").textContent = nome;
   $("resumo").textContent = resumo;
+  $("tp").hidden = !(k === "profissional" && itens.length);
   $("itens").replaceChildren(...itens.map(cartao));
   $("secoes").replaceChildren(...secoes.map(s => {
     const bloco = el("section", {});
@@ -88,7 +143,11 @@ function mostrar(){
   for (const a of $("nav").children)
     a.hash === "#"+k ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
 }
-addEventListener("hashchange", mostrar);
+addEventListener("hashchange", () => {
+  mostrar();
+  const m = document.querySelector("main");
+  m.classList.remove("entra"); void m.offsetWidth; m.classList.add("entra");
+});
 mostrar();
 </script>
 </body>
