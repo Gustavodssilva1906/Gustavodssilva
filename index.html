@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUSTAVO DOS SANTOS SILVA | Portfólio</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#1b2330;--mudo:#566072;--linha:#dde1e8;--cor:#1d4671;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121720;--fg:#e9ecf1;--mudo:#a6afbe;--linha:#2b3443;--cor:#8fbbe8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.65 "Source Sans 3",system-ui,sans-serif}
+.w{max-width:60rem;margin:auto;padding:0 1.25rem}
+header{border-top:4px solid var(--cor);border-bottom:1px solid var(--linha)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3rem);margin:2.5rem 0 1.5rem}
+nav{display:flex;gap:1.5rem;overflow-x:auto}
+nav a{color:var(--mudo);text-decoration:none;padding:.75rem 0;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current]{color:var(--fg);border-color:var(--cor);font-weight:600}
+a{color:var(--cor)}
+a:focus-visible{outline:2px solid var(--cor);outline-offset:-2px}
+main{min-height:60vh;padding-top:2.5rem;padding-bottom:3rem}
+#resumo{max-width:42rem;white-space:pre-line}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(16rem,100%),1fr));gap:2rem;margin-top:2rem}
+article{border-top:1px solid var(--linha);padding-top:1rem}
+article img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+nav a:first-child{font-size:1.2rem;font-weight:600}
+section{border-top:1px solid var(--linha);margin-top:1.5rem;padding:.5rem 0}
+h1{margin-bottom:0}
+.cargo{margin:.25rem 0 1.25rem;color:var(--mudo);font-size:1.15rem}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>GUSTAVO DOS SANTOS SILVA</h1>
+<p class="cargo">Analista Técnico de Redes e Telecomunicações</p>
+<nav id="nav" aria-label="Seções"></nav>
+</div></header>
+<main class="w">
+<h2 id="t"></h2>
+<p id="resumo"></p>
+<div id="itens" class="grade"></div>
+<div id="secoes"></div>
+</main>
+<script>
+/* CONTEÚDO: preencha "resumo" e "itens" de cada aba.
+   Exemplo de item:
+   {titulo:"Nome do projeto", descricao:"O que foi feito", foto:"fotos/projeto.jpg", link:"https://github.com/..."} */
+const vazio = nome => ({nome, resumo:"", itens:[]});
+const abas = {
+  profissional: {...vazio("Profissional"), resumo:`Analista Técnico de Redes e Telecomunicações com sólida trajetória em infraestrutura de TI, suporte técnico e manutenção de hardware. Atualmente, atuo em uma empresa de telecomunicações com foco na gestão, análise e manutenção de redes, servidores e chamadas VoIP, garantindo a estabilidade e a qualidade das rotas de comunicação.
+
+Minha base técnica foi construída ao longo de 4 anos atuando como Técnico de Informática na manutenção e reparo de computadores, seguida pela experiência em Suporte Técnico (2025–2026), onde desenvolvi forte capacidade de diagnóstico, atendimento ao usuário e resolução ágil de incidentes.
+
+Além da atuação corporativa, desenvolvo projetos pessoais voltados para a automatização de serviços e rotinas operacionais — utilizando Python para otimizar processos repetitivos, tratamento de dados e fluxos de trabalho na área de redes e telecom. Busco constantemente unir a visão prática de infraestrutura com a automação para entregar soluções mais eficientes e escaláveis.`},
+  "alem-do-trabalho": {...vazio("Além do trabalho"), secoes:[
+    vazio("Família"), vazio("Amigos"), vazio("Cruzeiro"), vazio("FM"), vazio("Amor")
+  ]}
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+for (const [k, a] of Object.entries(abas)) $("nav").append(el("a", {href:"#"+k, textContent:a.nome}));
+
+function cartao(i){
+  const card = el("article", {});
+  if (i.foto) card.append(el("img", {src:i.foto, alt:i.titulo, loading:"lazy"}));
+  card.append(el("h3", {textContent:i.titulo}), el("p", {textContent:i.descricao || ""}));
+  if (i.link) card.append(el("a", {href:i.link, textContent:"Ver mais"}));
+  return card;
+}
+
+function mostrar(){
+  const h = location.hash.slice(1);
+  const k = Object.hasOwn(abas, h) ? h : "profissional";
+  const {nome, resumo, itens, secoes = []} = abas[k];
+  $("t").textContent = nome;
+  $("resumo").textContent = resumo;
+  $("itens").replaceChildren(...itens.map(cartao));
+  $("secoes").replaceChildren(...secoes.map(s => {
+    const bloco = el("section", {});
+    const grade = el("div", {className:"grade"});
+    grade.append(...s.itens.map(cartao));
+    bloco.append(el("h3", {textContent:s.nome}), el("p", {textContent:s.resumo}), grade);
+    return bloco;
+  }));
+  for (const a of $("nav").children)
+    a.hash === "#"+k ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
+}
+addEventListener("hashchange", mostrar);
+mostrar();
+</script>
+</body>
+</html>
